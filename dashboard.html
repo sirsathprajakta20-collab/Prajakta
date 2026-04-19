@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+</head>
+<body>
+
+<h2>User Dashboard</h2>
+
+<div id="userDetails"></div>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+if (user) {
+  document.getElementById("userDetails").innerHTML =
+    "<h3>Welcome, " + user.username + "</h3>" +
+    "<p><b>Username:</b> " + user.username + "</p>" +
+    "<p><b>Password:</b> " + user.password + "</p>";
+} else {
+  document.getElementById("userDetails").innerHTML =
+    "<p>No user logged in</p>";
+}
+
+function logout() {
+  localStorage.removeItem("loggedInUser");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

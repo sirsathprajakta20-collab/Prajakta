@@ -1,0 +1,23 @@
+<html>
+    <body>
+        Write something here:<input type="text" onkeydown="press(event)">
+        Write something here:<input type="text" onkeypress="press1(event)">
+        Enter your name:<input type="text" onkeyup="up(this.val)">
+        <p id="d1"></p>
+        <script>
+function press(e)
+{
+    document.getElementById("d1").innerText="you enter key is "+e.key;
+}
+/*function press1(e)
+{
+    document.getElementById("d1").innerText="you enter key is "+e.key;
+}
+function up(val)
+{
+    let key=document.getElementById("d1").innerText=val;
+    console.log("key release");
+}*/
+        </script> 
+    </body>
+</html>

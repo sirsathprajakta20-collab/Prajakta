@@ -1,0 +1,35 @@
+<html>
+    <body>
+    <h2>Demo javascript in body</h2>
+    <p id="demo">my first page</p>
+    <button type="button" onclick="myfun()">try it</button>  
+    <button type="button" ondblclick="add(23,5)">click me!</button>  
+    </body>
+    <script>
+            function myfun()
+            {
+            
+             document.getElementById("demo").innerText="hello prajakta";
+            }/*
+            const mul=(a,b)=>a*b;
+            {
+              let res=add(4,5);
+              document.getElementById("demo").innerHTML="this product is:"+res
+            }*/
+            const add=(a,b)=>{
+                document.write(a+b);
+            }
+            
+            /*const div=(x,y)=>{
+                document.write(x/y);
+            }
+            div(4,5);*/
+            function showmsg()
+            {
+                alert("hello i am prajakta");
+            }
+            showmsg()
+
+    </script>
+    
+</html>

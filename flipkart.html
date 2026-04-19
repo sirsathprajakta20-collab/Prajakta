@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fruit Merge Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- jQuery Mobile -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(#d0f0c0, #f5fff0);
+            text-align: center;
+        }
+
+        .game-area {
+            width: 350px;
+            height: 500px;
+            margin: auto;
+            border: 2px solid #333;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .fruit {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 22px;
+            line-height: 40px;
+            text-align: center;
+        }
+
+        .info {
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .ui-btn {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div data-role="page" id="game">
+
+    <div data-role="header" data-theme="b">
+        <h1>🍉 Fruit Merge</h1>
+    </div>
+
+    <div data-role="main" class="ui-content">
+
+        <div class="info">
+            Score: <span id="score">0</span><br>
+            Tap inside box to drop fruit 🍎
+        </div>
+
+        <div class="game-area" id="gameArea"></div>
+
+        <button class="ui-btn ui-btn-b" onclick="resetGame()">
+            Restart Game
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+let fruits = ["🍎","🍊","🍋","🍇","🍉"];
+let score = 0;
+
+function randomFruit() {
+    return Math.floor(Math.random() * 3); // start with 3 types
+}
+
+function createFruit(x, y) {
+    let type = randomFruit();
+
+    let fruit = $("<div class='fruit'></div>");
+    fruit.text(fruits[type]);
+    fruit.attr("data-type", type);
+    fruit.css({
+        left: x + "px",
+        top: y + "px",
+        background: "#fff3cd"
+    });
+
+    $("#gameArea").append(fruit);
+
+    checkMerge();
+}
+
+function checkMerge() {
+    let items = $(".fruit");
+
+    for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+
+            let a = $(items[i]);
+            let b = $(items[j]);
+
+            if (a.attr("data-type") === b.attr("data-type")) {
+
+                let ax = parseInt(a.css("left"));
+                let ay = parseInt(a.css("top"));
+                let bx = parseInt(b.css("left"));
+                let by = parseInt(b.css("top"));
+
+                if (Math.abs(ax - bx) < 30 && Math.abs(ay - by) < 30) {
+
+                    let newType = parseInt(a.attr("data-type")) + 1;
+
+                    if (newType < fruits.length) {
+                        a.attr("data-type", newType);
+                        a.text(fruits[newType]);
+                        a.css("background", "#ffe0b2");
+
+                        b.remove();
+
+                        score += 10;
+                        $("#score").text(score);
+                    }
+                }
+            }
+        }
+    }
+}
+
+$("#gameArea").on("click", function (e) {
+    let offset = $(this).offset();
+
+    let x = e.pageX - offset.left;
+    let y = e.pageY - offset.top;
+
+    createFruit(x, y);
+});
+
+function resetGame() {
+    $("#gameArea").empty();
+    score = 0;
+    $("#score").text(score);
+}
+
+</script>
+
+</body>
+</html>

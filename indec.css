@@ -1,0 +1,42 @@
+*{
+    padding: 0%;
+    margin: 0%
+    
+}
+#firstimg{
+    margin-left: 550px;
+}
+h1{
+    top: 0%;
+    right: 100%;
+    left: 100%;
+    color: blueviolet;
+    text-align: center;
+    font-size: 40px;
+}
+h2{
+    color: chocolate;
+    font-size: 30px;
+    margin-left: 50px;
+}
+ select{
+    margin-left: 50px;
+}
+#secondImage{
+    width: 80%;
+    height: 80%;
+    margin-left: 100px;
+    margin-right: 100px;
+    border-radius: 10px;    
+}
+#thirdimg{
+margin-left: 0%;
+width: 100px;
+height: 80px;
+margin-left: 50px;
+}
+p{
+    color: blue;
+    margin-left: 50px;
+}
+
